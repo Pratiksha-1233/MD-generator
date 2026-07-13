@@ -73,6 +73,19 @@ export interface NavigationStyle {
 export interface FeedbackStyle {
   types: string[];
 }
+export interface GridSystem {
+  columns: string;
+}
+
+export interface SpacingScale {
+  token: string;
+  value: string;
+}
+
+export interface LayoutPhilosophy {
+  points: string[];
+}
+
 interface DesignConfig {
   philosophies: string[],
   mood: string,
@@ -80,10 +93,13 @@ interface DesignConfig {
   fonts: Font[],
   typography: Typography[],
   buttonStyles: ButtonStyle[];
-inputStyles: InputStyle[];
-cardStyles: CardStyle[];
-navigationStyles: NavigationStyle[];
-feedbackStyles: FeedbackStyle[];
+  inputStyles: InputStyle[];
+  cardStyles: CardStyle[];
+  navigationStyles: NavigationStyle[];
+  feedbackStyles: FeedbackStyle[];
+  gridSystems: GridSystem[];
+  spacingScales: SpacingScale[];
+  layoutPhilosophies: LayoutPhilosophy[];
 }
 
 const initialDesign: DesignConfig = {
@@ -114,36 +130,54 @@ const initialDesign: DesignConfig = {
     },
   ],
   buttonStyles: [
-  {
-    type: "",
-    color: "",
-    states: [""],
-  },
-],
+    {
+      type: "",
+      color: "",
+      states: [""],
+    },
+  ],
 
-inputStyles: [
-  {
-    states: [""],
-  },
-],
+  inputStyles: [
+    {
+      states: [""],
+    },
+  ],
 
-cardStyles: [
-  {
-    features: [""],
-  },
-],
+  cardStyles: [
+    {
+      features: [""],
+    },
+  ],
 
-navigationStyles: [
-  {
-    features: [""],
-  },
-],
+  navigationStyles: [
+    {
+      features: [""],
+    },
+  ],
 
-feedbackStyles: [
-  {
-    types: [""],
-  },
-],
+  feedbackStyles: [
+    {
+      types: [""],
+    },
+  ],
+  gridSystems: [
+    {
+      columns: "",
+    },
+  ],
+
+  spacingScales: [
+    {
+      token: "",
+      value: "",
+    },
+  ],
+
+  layoutPhilosophies: [
+    {
+      points: [""],
+    },
+  ],
 };
 
 interface GeneratorStore {
