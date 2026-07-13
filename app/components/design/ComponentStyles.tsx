@@ -24,16 +24,16 @@ const ComponentStyles = () => {
     });
   };
 
-  const addButton = () => {
-    updateButtonStyles((prev) => [
-      ...prev,
-      {
-        type: "",
-        color: "",
-        states: [],
-      },
-    ]);
-  };
+ const addButton = () => {
+  updateButtonStyles((prev) => [
+    ...prev,
+    {
+      type: "",
+      color: "",
+      states: [""],
+    },
+  ]);
+};
 
   const deleteButton = (buttonIndex: number) => {
     if (buttonStyles.length === 1) return;
@@ -341,47 +341,55 @@ const ComponentStyles = () => {
             </div>
 
             {/* States */}
+            
             <div>
-            {
-                button.states.length > 0 && (
-                    <>
-                      <label className="mb-2 block text-sm">States</label>
+              {button.states.length > 0 && (
+                <>
+                  <label className="mb-2 block text-sm">
+                    States
+                  </label>
 
-              {button.states.map((state, stateIndex) => (
-                <div key={stateIndex} className="mb-2 flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={state}
-                    placeholder="Default"
-                    onChange={(e) => {
-                      updateButtonStyles((prev) =>
-                        prev.map((b, i) =>
-                          i === index
-                            ? {
-                                ...b,
-                                states: b.states.map((s, j) =>
-                                  j === stateIndex ? e.target.value : s,
-                                ),
-                              }
-                            : b,
-                        ),
-                      );
-                    }}
-                    className="flex-1 rounded border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-                  />
-
-                  {button.states.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => deleteState(index, stateIndex)}
-                      className="rounded p-2 text-gray-500 hover:bg-red-100 hover:text-red-500"
+                  {button.states.map((state, stateIndex) => (
+                    <div
+                      key={stateIndex}
+                      className="mb-2 flex items-center gap-2"
                     >
-                      <Trash2 size={16} />
-                    </button>
-                  )}
-                </div>
-              ))}
-               <button
+                      <input
+                        type="text"
+                        value={state}
+                        placeholder="Default"
+                        onChange={(e) => {
+                          updateButtonStyles((prev) =>
+                            prev.map((b, i) =>
+                              i === index
+                                ? {
+                                    ...b,
+                                    states: b.states.map((s, j) =>
+                                      j === stateIndex ? e.target.value : s
+                                    ),
+                                  }
+                                : b
+                            )
+                          );
+                        }}
+                        className="flex-1 rounded border px-3 py-2 text-sm"
+                      />
+
+                      {button.states.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => deleteState(index, stateIndex)}
+                          className="rounded p-2 text-gray-500 hover:bg-red-100 hover:text-red-500"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </>
+              )}
+
+              <button
                 type="button"
                 onClick={() => addState(index)}
                 className="mt-3 rounded border px-3 py-2 text-sm active:bg-green-500 active:text-white hover:bg-gray-400 flex items-center gap-2"
@@ -389,11 +397,6 @@ const ComponentStyles = () => {
                 <Plus size={16} />
                 Add State
               </button>
-              </>
-                )
-            }
-
-             
             </div>
           </div>
         ))}

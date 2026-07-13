@@ -79,19 +79,21 @@ ${design.typography
 
 ${design.buttonStyles
   .map(
-    (button) => `
-### ${button.type || "Unnamed Button"}
-
-Color: ${button.color || "-"}
+    (button) =>
+      `- ${button.type || "Unnamed Button"} → ${button.color || "-"}`
+  )
+  .join("\n")}
 
 States:
 
-${button.states
-  .filter((state) => state.trim() !== "")
+${[
+  ...new Set(
+    design.buttonStyles.flatMap((button) =>
+      button.states.filter((state) => state.trim() !== "")
+    )
+  ),
+]
   .map((state) => `- ${state}`)
-  .join("\n")}
-`
-  )
   .join("\n")}
 
 ## Inputs
@@ -145,6 +147,40 @@ ${feedback.types
   .map((type) => `- ${type}`)
   .join("\n")}
 `
+  )
+  .join("\n")}
+
+---
+
+# 5. Layout Principles
+
+## Grid System
+
+${design.gridSystems
+  .filter((grid) => grid.columns.trim() !== "")
+  .map((grid) => `- ${grid.columns}`)
+  .join("\n")}
+
+## Spacing Scale
+
+| Token | Value |
+|--------|-------|
+${design.spacingScales
+  .map(
+    (space) =>
+      `| ${space.token || "-"} | ${space.value || "-"} |`
+  )
+  .join("\n")}
+
+## Layout Philosophy
+
+${design.layoutPhilosophies
+  .map(
+    (philosophy) =>
+      philosophy.points
+        .filter((point) => point.trim() !== "")
+        .map((point) => `- ${point}`)
+        .join("\n")
   )
   .join("\n")}
 
