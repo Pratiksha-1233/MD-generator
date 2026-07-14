@@ -85,7 +85,29 @@ export interface SpacingScale {
 export interface LayoutPhilosophy {
   points: string[];
 }
-
+export interface ElevationLevel {
+  level: string;
+  usage: string;
+}
+export interface BorderRadius {
+  token: string;
+  value: string;
+}
+export interface DesignGuideline {
+  doPoints: string[];
+  dontPoints: string[];
+}
+export interface ResponsiveBehavior {
+  breakpoints: {
+    device: string;
+    width: string;
+  }[];
+  rules: string[];
+  collapsingStrategy: string[];
+}
+export interface AgentPromptGuide {
+  instructions: string[];
+}
 interface DesignConfig {
   philosophies: string[],
   mood: string,
@@ -100,6 +122,11 @@ interface DesignConfig {
   gridSystems: GridSystem[];
   spacingScales: SpacingScale[];
   layoutPhilosophies: LayoutPhilosophy[];
+  elevationLevels: ElevationLevel[];
+  borderRadius: BorderRadius[];
+  designGuidelines: DesignGuideline[];
+  responsiveBehavior: ResponsiveBehavior[];
+  agentPromptGuide: AgentPromptGuide[];
 }
 
 const initialDesign: DesignConfig = {
@@ -176,6 +203,87 @@ const initialDesign: DesignConfig = {
   layoutPhilosophies: [
     {
       points: [""],
+    },
+  ],
+
+  elevationLevels: [
+    {
+      level: "",
+      usage: "",
+    },
+  ],
+  borderRadius: [
+  {
+    token: "",
+    value: "",
+  },
+  ],
+
+  designGuidelines: [
+      {
+        doPoints: [
+          "Use semantic colors",
+          "Follow spacing scale",
+          "Maintain accessibility",
+          "Reuse component patterns",
+          "Keep hierarchy clear",
+        ],
+        dontPoints: [
+          "Hardcode random colors",
+          "Skip focus states",
+          "Mix typography styles",
+          "Use inconsistent spacing",
+          "Ignore mobile layouts",
+        ],
+      },
+    ],
+
+    responsiveBehavior: [
+    {
+      breakpoints: [
+        {
+          device: "Mobile",
+          width: "< 768px",
+        },
+        {
+          device: "Tablet",
+          width: "768px+",
+        },
+        {
+          device: "Desktop",
+          width: "992px+",
+        },
+        {
+          device: "Large Desktop",
+          width: "1200px+",
+        },
+      ],
+
+      rules: [
+        "Mobile-first",
+        "Minimum touch target 44px",
+        "Stack layouts on smaller screens",
+        "Avoid horizontal scrolling",
+      ],
+
+      collapsingStrategy: [
+        "Navigation → Hamburger Menu",
+        "Grid → Single Column",
+        "Modal → Full Screen",
+      ],
+    },
+  ],
+
+  agentPromptGuide: [
+    {
+      instructions: [
+        "Follow typography hierarchy",
+        "Use semantic colors",
+        "Respect spacing system",
+        "Maintain accessibility",
+        "Keep layouts responsive",
+        "Reuse existing patterns",
+      ],
     },
   ],
 };
