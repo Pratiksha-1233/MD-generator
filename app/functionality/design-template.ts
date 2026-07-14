@@ -185,5 +185,102 @@ ${design.layoutPhilosophies
   .join("\n")}
 
 ---
+
+---
+# 6. Depth & Elevation
+
+## Elevation Levels
+
+| Level | Usage |
+|--------|-------|
+${design.elevationLevels
+  .map(
+    (item) =>
+      `| ${item.level || "-"} | ${item.usage || "-"} |`
+  )
+  .join("\n")}
+
+## Border Radius
+
+| Token | Value |
+|--------|-------|
+${design.borderRadius
+  .map(
+    (item) =>
+      `| ${item.token || "-"} | ${item.value || "-"} |`
+  )
+  .join("\n")}
+
+---
+
+---
+
+# 7. Do's and Don'ts
+
+## Do
+
+${design.designGuidelines
+  .flatMap((item) => item.doPoints)
+  .filter((point) => point.trim() !== "")
+  .map((point) => `- ${point}`)
+  .join("\n")}
+
+
+## Don't
+
+${design.designGuidelines
+  .flatMap((item) => item.dontPoints)
+  .filter((point) => point.trim() !== "")
+  .map((point) => `- ${point}`)
+  .join("\n")}
+
+---
+
+# 8. Responsive Behavior
+
+## Breakpoints
+
+| Device | Width |
+|----------|---------|
+${design.responsiveBehavior
+  .flatMap((item) => item.breakpoints)
+  .map(
+    (breakpoint) =>
+      `| ${breakpoint.device} | ${breakpoint.width} |`
+  )
+  .join("\n")}
+
+
+## Rules
+
+${design.responsiveBehavior
+  .flatMap((item) => item.rules)
+  .filter((rule) => rule.trim() !== "")
+  .map((rule) => `- ${rule}`)
+  .join("\n")}
+
+
+## Collapsing Strategy
+
+${design.responsiveBehavior
+  .flatMap((item) => item.collapsingStrategy)
+  .filter((strategy) => strategy.trim() !== "")
+  .map((strategy) => `- ${strategy}`)
+  .join("\n")}
+
+---
+
+# 9. Agent Prompt Guide
+
+## AI Instructions
+
+${design.agentPromptGuide
+  .flatMap((item)=>item.instructions)
+  .filter((instruction)=>instruction.trim() !== "")
+  .map((instruction)=>`- ${instruction}`)
+  .join("\n")}
+
+---
+
   `;
 }

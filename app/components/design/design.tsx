@@ -10,6 +10,10 @@ import Mood from "./mood";
 import Fonts from "./fonts";
 import ComponentStyles from "./ComponentStyles";
 import LayoutPrinciples from "./LayoutPrinciples";
+import DepthElevation from "./depthElevation";
+import DesignGuidelines from "./DesignGuidelines";
+import ResponsiveBehavior from "./ResponsiveBehavior";
+import AgentPromptGuide from "./AgentPromptGuide";
 
 export default function Design() {
 
@@ -28,6 +32,10 @@ export default function Design() {
       <Fonts/>
       <ComponentStyles/>
       <LayoutPrinciples/>
+      <DepthElevation/>
+      <DesignGuidelines/>
+      <ResponsiveBehavior/>
+      <AgentPromptGuide />
     </div>
   );
 }
